@@ -32,7 +32,10 @@ jobs:
           for v in SILLON_KEYSTORE_BASE64 SILLON_STORE_PASSWORD SILLON_KEY_PASSWORD SILLON_KEY_ALIAS; do
             if [ -z "${!v}" ]; then echo "::error::Missing GitHub secret $v"; exit 1; fi
           done
-          printf '%s' "$SILLON_KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 -d > android/sillon-release.keystore
+          CLEAN=$(printf '%s' "$SILLON_KEYSTORE_BASE64" | tr -d ' \r\n\t')
+          echo "keystore secret length: ${#CLEAN}, sha256 prefix: $(printf '%s' "$CLEAN" | sha256sum | cut -c1-12) (expected 3640 / 156114d8fccc)"
+          printf '%s' "$CLEAN" | base64 -d > android/sillon-release.keystore || { echo "::error::SILLON_KEYSTORE_BASE64 is not valid base64"; exit 1; }
+          echo "keystore sha256 prefix: $(sha256sum android/sillon-release.keystore | cut -c1-12) (expected 430e5f6baff1)"
           {
             echo "storeFile=../sillon-release.keystore"
             echo "storePassword=$SILLON_STORE_PASSWORD"
