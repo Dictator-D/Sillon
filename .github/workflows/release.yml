@@ -29,7 +29,13 @@ jobs:
           SILLON_KEY_PASSWORD: ${{ secrets.SILLON_KEY_PASSWORD }}
           SILLON_KEY_ALIAS: ${{ secrets.SILLON_KEY_ALIAS }}
         run: |
-          echo "$SILLON_KEYSTORE_BASE64" | base64 -d > android/sillon-release.keystore
+          if [ -n "$SILLON_KEYSTORE_BASE64" ]; then
+            echo "$SILLON_KEYSTORE_BASE64" | base64 -d > android/sillon-release.keystore
+          else
+            printf '%s' "$SILLON_STORE_PASSWORD" > "$RUNNER_TEMP/k"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android/keystore/sillon-release.keystore.enc -out android/sillon-release.keystore -pass file:"$RUNNER_TEMP/k"
+            rm -f "$RUNNER_TEMP/k"
+          fi
           {
             echo "storeFile=../sillon-release.keystore"
             echo "storePassword=$SILLON_STORE_PASSWORD"
