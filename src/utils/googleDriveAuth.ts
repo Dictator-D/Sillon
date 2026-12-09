@@ -6,7 +6,7 @@ import {
   signInWithPopup,
   User,
 } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
+import firebaseConfig from './firebaseConfig';
 import { GoogleDriveAudioFile } from '../types/music';
 import {
   buildDriveAudioQuery,

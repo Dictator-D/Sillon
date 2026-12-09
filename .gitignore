@@ -11,3 +11,9 @@ coverage/
 android/keystore.properties
 android/*.keystore
 android/*.jks
+firebase-applet-config.json
+
+*.keystore
+*.jks
+*.enc
+keystore.properties
