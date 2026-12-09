@@ -14,41 +14,22 @@
 
 <div dir="rtl">
 
-## ویژگی‌ها
-- اسکن خودکار آهنگ‌های گوشی
+سیلون همه آهنگ‌های گوشی‌ات را خودش پیدا می‌کند و با ظاهری مرتب و رنگ‌های هماهنگ با کاور هر آلبوم پخششان می‌کند؛ ساده، سبک و کاملاً فارسی.
+
+## ✨ ویژگی‌ها
+- پیدا کردن خودکار آهنگ‌های گوشی
 - نمایش کاور آلبوم و رنگ‌بندی پویا
-- نوتیفیکیشن پخش با کنترل کامل و نوار پیشرفت
-- مینی‌پلیر و فهرست‌های سریع
+- کنترل کامل پخش از نوتیفیکیشن، با نوار پیشرفت
+- مینی‌پلیر و دسترسی سریع به فهرست‌ها
 - کاملاً فارسی
 
-## دانلود
-آخرین APK امضاشده را از [Releases](https://github.com/Dictator-D/Sillon/releases/latest) بگیرید یا از مایکت نصب کنید.
-
-</div>
+## 📥 دانلود و نصب
+1. آخرین نسخه را از بخش [Releases](https://github.com/Dictator-D/Sillon/releases/latest) دانلود کنید (فایل APK)، یا از مایکت نصب کنید.
+2. فایل را روی گوشی باز کنید و نصب را تأیید کنید.
+3. اجازه دسترسی به موسیقی را بدهید تا آهنگ‌ها نمایش داده شوند.
 
 ---
 
-<div dir="rtl">
-
-## 🛠️ برای توسعه‌دهنده‌ها
-
-پخش‌کننده موسیقی سبک برای اندروید، ساخته‌شده با React + Vite + Capacitor.
-
-### ساختار
-- `src/` — رابط کاربری (TypeScript/React)
-- `android/` — پروژه اندروید Capacitor و پلاگین‌های بومی (اسکن رسانه، نوتیفیکیشن پخش، کاور آلبوم)
-- `src/data/changelog.ts` — تغییرات نسخه (باید با `versionName`/`versionCode` در `android/app/build.gradle` یکی باشد)
-
-### اجرا
-```bash
-npm install
-npm run dev          # نسخه وب
-npm run build && npx cap sync android
-```
-
-### انتشار
-یک تگ `vX.Y.Z` پوش کنید؛ GitHub Actions نسخه امضاشده APK/AAB را می‌سازد و در بخش [Releases](https://github.com/Dictator-D/Sillon/releases) منتشر می‌کند.
-
-Secrets: `SILLON_KEYSTORE_BASE64`, `SILLON_STORE_PASSWORD`, `SILLON_KEY_PASSWORD`, `SILLON_KEY_ALIAS`, `FIREBASE_CONFIG_JSON` — همه کلیدها فقط در GitHub Secrets هستند، نه در کد.
+برای گوشی‌های اندروید ۷ به بالا ساخته شده و هر نسخه جدید به‌صورت امضاشده در Releases منتشر می‌شود.
 
 </div>
